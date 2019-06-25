@@ -54,7 +54,7 @@ ACTION=="add", SUBSYSTEM=="usb", ATTRS{idVendor}=="0483", ATTRS{idProduct}=="574
    ```
    - Skip login
 3. Dark theme
-   - Tools > Options > Environment > Theme
+   - Tools > Options > Environment > Theme > Flat Dark
 
 ### Devices and Kits Setup
 
