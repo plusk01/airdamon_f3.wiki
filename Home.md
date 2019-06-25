@@ -68,3 +68,10 @@ ACTION=="add", SUBSYSTEM=="usb", ATTRS{idVendor}=="0483", ATTRS{idProduct}=="574
 6. Tools > Options > Kits > Compilers > Add (add to path, see [here](http://www.iwasz.pl/wp-content/uploads/2018/11/Screenshot-from-2018-11-05-23-41-52.png))
 7. Tools > Options > Kits > Debuggers > Add (rename `arm-gdb`, choose path to be where `arm-none-eabi-gdb-py` is. empty working dir is okay)
 8. Tools > Options > Kits > Add. (set name, device type, GCC/G++, GDB, QtVer:None, remove qt stuff from CMake Config)
+
+### Open an Existing Project
+
+1. File > New .. Project > Import Project > Import Existing Project (select root dir of `airdamon_f3`; select entire source tree)
+2. Projects (sidebar) > Disable `Desktop` kit to prevent confusion.
+2. Projects (sidebar) > Build Settings > change build dir to wherever your Makefile is. Expand build steps details and uncheck `all` target (unless you need it)
+3. Projects (sidebar) > Run > select the `*.elf` file for the project and set the working directory to the build dir (you may need to run make in the terminal for these to appear).
