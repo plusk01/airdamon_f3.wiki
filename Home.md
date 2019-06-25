@@ -25,6 +25,23 @@ I've noticed that with the onboard debugger on the F3 Discovery board, I have to
 ```bash
 $ openocd -f /usr/share/openocd/scripts/interface/stlink-v2-1.cfg -f /usr/share/openocd/scripts/target/stm32f3x.cfg
 ```
+`udev` rules:
+
+```bash
+# /etc/udev/rules.d/99-stlink.rules
+
+# https://gctechspace.org/2014/09/getting-to-blinky-with-the-stm32-and-ubuntu-linux/
+ ATTRS{idVendor}=="0483", ATTRS{idProduct}=="3748", MODE="0666"
+```
+
+```bash
+# /etc/udev/rules.d/45-stdfu-permissions.rules
+
+# DFU (Internal bootloader for STM32 MCUs)
+ACTION=="add", SUBSYSTEM=="usb", ATTRS{idVendor}=="0483", ATTRS{idProduct}=="df11", MODE="0664", GROUP="plugdev"
+ACTION=="add", SUBSYSTEM=="usb", ATTRS{idVendor}=="0483", ATTRS{idProduct}=="5740", MODE="0664", GROUP="plugdev"
+```
+
 # Debugging with QtCreator
 
 ### Installation
