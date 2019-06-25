@@ -10,6 +10,8 @@ $ sudo mv gcc-arm-none-eabi-8-2018-q4-major /opt/
 $ echo 'export PATH="/opt/gcc-arm-none-eabi-8-2018-q4-major/bin:$PATH"' >> ~/.bashrc
 ```
 
+The thing to note is that there is a gdb with python support (`gcc-arm-none-eabi-gdb-py`) which is required for QtCreator debugging.
+
 # ST-Link-v2 and OpenOCD
 
 Install `openocd`: `sudo apt install openocd`. (I got v0.9.0 in June 2019).
@@ -23,3 +25,29 @@ I've noticed that with the onboard debugger on the F3 Discovery board, I have to
 ```bash
 $ openocd -f /usr/share/openocd/scripts/interface/stlink-v2-1.cfg -f /usr/share/openocd/scripts/target/stm32f3x.cfg
 ```
+# Debugging with QtCreator
+
+### Installation
+
+1. Download the latest `qtcreator` from [the official mirror](http://download.qt.io/official_releases/qtcreator/) (tested with 4.9.1)
+2. Install to `/opt/qtcreator-4.9.1`:
+   ```bash
+   $ chmod +x qt-creator-opensource-linux-x86_64-4.9.1.run
+   $ sudo ./qt-creator-opensource-linux-x86_64-4.9.1.run
+   ```
+   - Skip login
+3. Dark theme
+   - Tools > Options > Environment > Theme
+
+### Devices and Kits Setup
+
+(see also, http://www.iwasz.pl/electronics/stm32-on-ubuntu-linux-step-by-step/)
+
+1. Help > Plugins > DeviceSupport > BareMetal > check box for load
+2. Help > Plugins > Version Control > disable (prevents annoying popups when opening existing projects)
+3. `Restart`
+4. Tools > Options > Devices > Bare Metal > Add,OpenOCD. Defaults are good. `Apply`
+5. Tools > Options > Devices > Devices > Add,Bare Metal Device. Name STM32. OpenOCD GDB server provider. `Apply`
+6. Tools > Options > Kits > Compilers > Add (add to path, see [here](http://www.iwasz.pl/wp-content/uploads/2018/11/Screenshot-from-2018-11-05-23-41-52.png))
+7. Tools > Options > Kits > Debuggers > Add (rename `arm-gdb`, choose path to be where `arm-none-eabi-gdb-py` is. empty working dir is okay)
+8. Tools > Options > Kits > Add. (set name, device type, GCC/G++, GDB, QtVer:None, remove qt stuff from CMake Config)
