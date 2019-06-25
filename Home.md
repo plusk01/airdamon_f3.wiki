@@ -71,7 +71,9 @@ ACTION=="add", SUBSYSTEM=="usb", ATTRS{idVendor}=="0483", ATTRS{idProduct}=="574
 
 ### Open an Existing Project
 
+(see also, http://docs.rosflight.org/en/latest/developer-guide/debugging/)
+
 1. File > New .. Project > Import Project > Import Existing Project (select root dir of `airdamon_f3`; select entire source tree)
 2. Projects (sidebar) > Disable `Desktop` kit to prevent confusion.
 2. Projects (sidebar) > Build Settings > change build dir to wherever your Makefile is. Expand build steps details and uncheck `all` target (unless you need it)
-3. Projects (sidebar) > Run > select the `*.elf` file for the project and set the working directory to the build dir (you may need to run make in the terminal for these to appear).
+3. Projects (sidebar) > Run > Change 'run configuration' to STM32. Select the `*.elf` file for the project and set the working directory to the build dir (you may need to run make in the terminal for these to appear).
